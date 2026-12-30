@@ -103,9 +103,9 @@ Item 4 therefore opens a **W2 serving-runtime decision**, not a W10 protocol dec
 
 ### 🚨 F465 — the mesh is real, two of its three nodes are offline, and the test target is a family laptop
 
-`tailscale status --json`, desktop, 2026-08-28, client **1.102.2**, tailnet `tail8dfa6e.ts.net`,
-MagicDNS on: `100.79.86.45 david` (self, online, owner and admin), `100.100.9.101 david-pub`
-— **offline, last seen 63 days** — and `100.86.64.47 laptop-kids` — **offline, last seen 1 day**.
+`tailscale status --json`, desktop, 2026-08-28, client **1.102.2**, one private tailnet,
+MagicDNS on: `desktop` (self, online, owner and admin), `second-node`
+— **offline, last seen 63 days** — and `family-laptop` — **offline, last seen 1 day**.
 Health reports two DNS-configuration failures. ▶ §9's *"there is a real second node on a real
 Tailscale mesh, so the protocol can be tested end to end"* is right about existence and wrong about
 availability. The single test target is a shared household machine whose uptime nobody controls,
@@ -241,8 +241,8 @@ the tailnet *and* the LAN, because **Tailscale is an interface, not a filter**. 
 narrow it: Tailscale's own documentation states that *"when you first create your tailnet, the
 default tailnet policy file enables communication between all devices within the tailnet"* and that
 *"in the absence of an `acls` section in the tailnet policy file, Tailscale applies the default
-allow all policy"* (`https://tailscale.com/kb/1018/acls`, retrieved 2026-08-28), so `laptop-kids`
-would reach the port too. The narrow control is `--bind 100.79.86.45`, the
+allow all policy"* (`https://tailscale.com/kb/1018/acls`, retrieved 2026-08-28), so `family-laptop`
+would reach the port too. The narrow control is `--bind <tailnet address>`, the
 tailnet address specifically, which the help does not document but the parameter accepts. Compare
 F464's RPC warning, *"never run the RPC server on an open network"* — the *unauthenticated* half of
 that warning is already true of the port that is in use right now.
